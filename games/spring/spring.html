@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mùa Xuân - Khởi Nguồn</title>
+    <link rel="stylesheet" href="../../css/style.css">
+    <link rel="stylesheet" href="spring.css">
+    <link href="https://fonts.googleapis.com/css2?family=VT323&display=swap" rel="stylesheet">
+</head>
+<body>
+    <div id="spring-container">
+        
+        <div id="game-area">
+            
+            <div id="intro-screen" class="screen active">
+                <div style="width: 100%; height: 100%; display: flex; justify-content: center; align-items: center; background: #2c3e2c;">
+                    <img src="../../assets/images/spring_manager.jfif" alt="Trưởng trạm" style="width: 200px; height: 300px; object-fit: contain;" onerror="this.src='data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdib3g9IjAgMCAxMDAgMTAwIj48cmVjdCB3aWR0aD0iMTAwJSIgaGVpZ2h0PSIxMDAlIiBmaWxsPSIjNGNhZjUwIi8+PHRleHQgeD0iNTAiIHk9IjUwIiBmaWxsPSJ3aGl0ZSIgZm9udC1mYW1pbHk9InNhbnMtc2VyaWYiIGZvbnQtc2l6ZT0iMTQiIHRleHQtYW5jaG9yPSJtaWRkbGUiIGFsaWdubWVudC1iYXNlbGluZT0ibWlkZGxlIj5UaOG7jyBRdeG6o24gTMO9PC90ZXh0Pjwvc3ZnPg=='">
+                </div>
+            </div>
+
+            <div id="game1-bus" class="screen">
+                <canvas id="busCanvas" width="1200" height="750"></canvas>
+                
+                <button class="nav-btn left-btn" onclick="moveBus('left')">◀</button>
+                <button class="nav-btn right-btn" onclick="moveBus('right')">▶</button>
+                <div id="bus-interactive-area"></div>
+            </div>
+
+            <!-- Màn hình Game 2: Bếp Nấu Ăn -->
+            <div id="game2-kitchen" class="screen">
+                <canvas id="kitchenCanvas" width="1200" height="750"></canvas>
+                <div id="kitchen-interactive-area">
+                    <!-- Các vật phẩm tương tác trong bếp sẽ được JS chèn vào đây -->
+                </div>
+                <div id="cooking-task">
+                    <!-- Hướng dẫn nhiệm vụ nấu ăn sẽ hiện ở đây -->
+                </div>
+            </div>
+
+            <!-- Màn hình Game 2: Giao Hàng (Để trống) -->
+            <div id="game2-delivery" class="screen">
+                <canvas id="deliveryCanvas" width="1200" height="750"></canvas>
+            </div>
+
+            <!-- Màn hình Game 3: Photobooth -->
+            <div id="game3-photobooth" class="screen">
+                <div id="photo-setup" class="photo-subscreen">
+                    <h2 class="photo-title">Photobooth Kỷ Niệm</h2>
+                    <p class="photo-subtitle">Chọn phụ kiện trước khi chụp 6 tấm ảnh nhé!</p>
+                    <div class="accessory-grid">
+                        <div class="accessory-card">
+                            <h3>Áo</h3>
+                            <div id="accessory-outfit" class="accessory-options"></div>
+                        </div>
+                        <div class="accessory-card">
+                            <h3>Mũ</h3>
+                            <div id="accessory-hat" class="accessory-options"></div>
+                        </div>
+                        <div class="accessory-card">
+                            <h3>Trang sức</h3>
+                            <div id="accessory-jewelry" class="accessory-options"></div>
+                        </div>
+                    </div>
+                    <button id="start-photo-session-btn" class="spring-btn">Vào Buồng Chụp</button>
+                </div>
+
+                <div id="photo-capture" class="photo-subscreen hidden">
+                    <div class="capture-topbar">
+                        <span id="shot-progress">Ảnh 1/6</span>
+                        <span id="shot-timer">20s</span>
+                    </div>
+                    <canvas id="photoboothCanvas" width="1000" height="520"></canvas>
+                    <div class="capture-controls">
+                        <button id="active-character-btn" class="spring-btn">Đang điều khiển: Nữ (N)</button>
+                        <button id="prev-pose-btn" class="spring-btn secondary">Dáng Trước</button>
+                        <button id="next-pose-btn" class="spring-btn secondary">Dáng Sau</button>
+                        <button id="capture-photo-btn" class="spring-btn">Chụp Ngay</button>
+                    </div>
+                    <div class="capture-hint">Di chuyển: A/D hoặc ←/→ | Đổi nhân vật: N</div>
+                </div>
+
+                <div id="photo-preview" class="photo-subscreen hidden">
+                    <h3 class="photo-title">Kết Quả Vừa Chụp</h3>
+                    <img id="photo-preview-image" alt="Ảnh vừa chụp">
+                    <div class="preview-actions">
+                        <a id="download-photo-btn" class="spring-btn secondary" download="photobooth-shot.png">Tải Ảnh</a>
+                        <button id="next-photo-btn" class="spring-btn">Tiếp Theo</button>
+                    </div>
+                </div>
+
+                <div id="photo-final" class="photo-subscreen hidden">
+                    <h3 class="photo-title">Hoàn Thiện Khung Photostrip</h3>
+                    <div class="frame-controls">
+                        <label for="frame-style-select">Style Khung</label>
+                        <select id="frame-style-select">
+                            <option value="classic">Classic</option>
+                            <option value="neon">Neon</option>
+                            <option value="floral">Floral</option>
+                        </select>
+                        <label for="frame-color-input">Màu</label>
+                        <input id="frame-color-input" type="color" value="#ff7a95">
+                    </div>
+                    <div class="strips-wrap">
+                        <canvas id="strip-canvas-1" width="300" height="680"></canvas>
+                        <canvas id="strip-canvas-2" width="300" height="680"></canvas>
+                    </div>
+                    <button id="confirm-strips-btn" class="spring-btn">OK</button>
+                </div>
+            </div>
+
+            <!-- Màn hình Nộp Kỷ Vật -->
+            <div id="spring-turnin" class="screen">
+                <div class="turnin-room">
+                    <h2 class="photo-title">Bệ Kết Tinh Kỷ Vật</h2>
+                    <p id="turnin-status-text">Đặt đủ 6 món đồ vào bệ để nhận mảnh mật mã.</p>
+                    <div id="turnin-item-status" class="turnin-item-status"></div>
+                    <button id="submit-turnin-btn" class="spring-btn">Nộp Toàn Bộ Kỷ Vật</button>
+                    <div id="clue-reveal" class="clue-card hidden">
+                        <div class="clue-card-inner">HI</div>
+                        <p>Mảnh mật mã đầu tiên đã xuất hiện.</p>
+                    </div>
+                    <button id="return-lobby-btn" class="spring-btn hidden">Quay Về Lobby</button>
+                </div>
+            </div>
+        </div>
+
+        <div id="screen-fade"></div>
+
+        <div id="dialogue-ui" class="hidden">
+            <h3 id="speaker-name">Tên</h3>
+            <p id="dialogue-text">Nội dung thoại...</p>
+            <span class="blink-text">Click để tiếp tục ▼</span>
+        </div>
+
+        <div id="inventory-panel">
+            <div class="inv-title">Túi Đồ</div>
+            <div class="inv-slots">
+                <div class="slot" id="slot-slippers"></div>
+                <div class="slot" id="slot-capybara"></div>
+                <div class="slot" id="slot-tulip"></div>
+                <div class="slot" id="slot-necklace"></div>
+                <div class="slot" id="slot-scarf"></div>
+                <div class="slot" id="slot-wallet"></div>
+            </div>
+        </div>
+
+    </div>
+
+    <script src="spring.js"></script>
+</body>
+</html>

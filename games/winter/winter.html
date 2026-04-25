@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mùa Đông - Trạm Ký Ức Cuối</title>
+    <link rel="stylesheet" href="../../css/style.css">
+    <link rel="stylesheet" href="winter.css">
+    <link href="https://fonts.googleapis.com/css2?family=VT323&display=swap" rel="stylesheet">
+</head>
+<body>
+    <div id="winter-container">
+        <div id="winter-game-area">
+            <canvas id="winterCanvas" width="1200" height="750"></canvas>
+
+            <div id="winter-hud">
+                <div id="phase-title">TRẠM MÙA ĐÔNG</div>
+                <div id="phase-mission">Khởi động chương cuối của hành trình.</div>
+            </div>
+
+            <div id="winter-controls"></div>
+
+            <div id="winter-audio">
+                <button id="bgm-toggle-btn" class="winter-btn audio-btn">BGM: ON</button>
+                <label for="bgm-volume-slider">Âm lượng</label>
+                <input id="bgm-volume-slider" type="range" min="0" max="100" step="1" value="60">
+            </div>
+
+            <section id="story-panel" class="winter-panel hidden">
+                <h3>Đêm Mùa Đông</h3>
+                <p id="story-caption">Khoảnh khắc này dành cho những lời thương gửi tới Thank Phngg.</p>
+                <button id="story-next-btn" class="winter-btn hidden">Next</button>
+            </section>
+
+            <section id="movie-panel" class="winter-panel hidden">
+                <h3>Rạp Phim Ký Ức - Năm Ngoái</h3>
+                <p>Video kỷ niệm năm ngoái sẽ phát tự động theo cấu hình của trạm.</p>
+                <iframe id="movie-iframe" allow="autoplay; encrypted-media; picture-in-picture" allowfullscreen referrerpolicy="strict-origin-when-cross-origin"></iframe>
+                <div id="movie-feedback" class="hint-text"></div>
+                <button id="movie-next-btn" class="winter-btn">Next</button>
+            </section>
+
+            <section id="blessing-panel" class="winter-panel hidden">
+                <h3>Mùa Đông Hoàn Thành</h3>
+                <p>Chúc mừng hai bạn đã đi qua đủ bốn mùa Xuân - Hạ - Thu - Đông.</p>
+                <p>Mảnh gợi ý cuối cùng là: <strong class="clue-number">4</strong></p>
+                <p>Và sẽ còn rất nhiều chu kỳ bốn mùa nữa để hai bạn cùng nhau đi tiếp.</p>
+                <button id="blessing-next-btn" class="winter-btn">Next</button>
+            </section>
+
+            <section id="chest-panel" class="winter-panel hidden">
+                <h3>Rương Kỷ Vật</h3>
+                <p>Nhập mã mở rương từ các mùa (Xuân, Hạ, Thu, Đông).</p>
+                <div class="code-row">
+                    <input id="chest-code-input" type="text" maxlength="4" placeholder="Nhập 4 chữ số...">
+                    <button id="chest-unlock-btn" class="winter-btn">Mở Khóa</button>
+                </div>
+                <div id="chest-feedback" class="hint-text"></div>
+                <div id="chest-reward" class="hidden">
+                    <p>Cảm ơn em vì đã đến bên anh, mong chúng mình luôn có nhau và cùng tiến tới những điều tốt đẹp trong tương lai.</p>
+                    <img id="voucher-img" src="../../assets/images/voucher_money.svg" alt="Voucher quà tặng">
+                    <button id="chest-next-btn" class="winter-btn">Next</button>
+                </div>
+            </section>
+
+            <section id="outro-panel" class="winter-panel hidden">
+                <h3>Video Kỷ Niệm Năm Nay</h3>
+                <p>Video kỷ niệm năm nay sẽ phát tự động theo cấu hình của trạm.</p>
+                <iframe id="outro-iframe" allow="autoplay; encrypted-media; picture-in-picture" allowfullscreen referrerpolicy="strict-origin-when-cross-origin"></iframe>
+                <div id="outro-feedback" class="hint-text"></div>
+                <button id="finish-journey-btn" class="winter-btn">Kết Thúc Hành Trình</button>
+            </section>
+
+            <div id="winter-fade"></div>
+
+            <div id="dialogue-ui" class="hidden">
+                <h3 id="speaker-name">Tên</h3>
+                <p id="dialogue-text">Nội dung thoại...</p>
+                <span class="blink-text">Click để tiếp tục ▼</span>
+            </div>
+        </div>
+    </div>
+
+    <script src="winter.js"></script>
+</body>
+</html>

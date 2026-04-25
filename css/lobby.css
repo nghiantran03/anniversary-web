@@ -1,0 +1,57 @@
+/* css/lobby.css */
+body {
+    background-color: #0d0d12;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    height: 100vh;
+    overflow: hidden;
+    font-family: 'VT323', monospace;
+}
+
+#game-container {
+    position: relative;
+    width: 1200px;
+    height: 800px;
+    max-width: 95vw;
+    max-height: 95vh;
+    box-shadow: 0 0 40px rgba(0, 0, 0, 0.9);
+    border: 6px solid #2e1d15;
+    border-radius: 8px;
+    background-color: #1a1a24;
+}
+
+canvas {
+    image-rendering: pixelated; 
+    width: 100%;
+    height: 100%;
+    /* Nền tường lâu đài xám đen */
+    background-color: #212124;
+    border-radius: 4px;
+}
+
+/* Các phần CSS của Dialogue UI giữ nguyên như cũ, không cần thay đổi */
+#dialogue-ui {
+    position: absolute;
+    bottom: 15px;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 85%;
+    background: rgba(15, 15, 20, 0.95);
+    border: 4px solid #bcaaa4;
+    border-radius: 8px;
+    display: flex;
+    padding: 15px;
+    color: white;
+    z-index: 10;
+    box-shadow: inset 0 0 10px rgba(0,0,0,0.8);
+}
+.npc-portrait { width: 90px; height: 90px; background: #424242; border: 3px solid #757575; border-radius: 4px; margin-right: 20px; display: flex; justify-content: center; align-items: center; flex-shrink: 0; }
+.placeholder-avatar { font-size: 2rem; color: #bdbdbd; text-shadow: 2px 2px 0 #000; }
+.dialogue-content { flex-grow: 1; position: relative; }
+#speaker-name { color: #ffca28; margin-bottom: 8px; font-size: 1.8rem; text-transform: uppercase; letter-spacing: 2px; }
+#dialogue-text { font-size: 1.5rem; line-height: 1.5; color: #eeeeee; }
+.blink-text { position: absolute; bottom: -5px; right: 0; font-size: 1.2rem; color: #ffca28; animation: blink 1s infinite; }
+#controls-hint { position: absolute; top: -35px; left: 0; width: 100%; text-align: center; color: #bcaaa4; font-size: 1.3rem; letter-spacing: 1px; }
+@keyframes blink { 0%, 100% { opacity: 1; } 50% { opacity: 0; } }
+.hidden { display: none !important; }

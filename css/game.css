@@ -1,0 +1,105 @@
+/* css/game.css */
+body {
+    overflow: hidden;
+    background-color: #050510; /* Màu nền vũ trụ tối */
+}
+
+#prologue-container {
+    position: relative;
+    width: 100%;
+    height: 100vh;
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-end; /* Đẩy khung thoại xuống dưới */
+    align-items: center;
+    padding-bottom: 50px;
+}
+
+/* Hiệu ứng nền bụi không gian mờ ảo */
+.space-bg {
+    position: absolute;
+    top: 0; left: 0; width: 100%; height: 100%;
+    background: radial-gradient(circle at center, #1b1035 0%, #050510 100%);
+    z-index: 0;
+}
+
+/* Khung hội thoại (Dialogue Box) */
+.dialogue-box {
+    position: relative;
+    z-index: 10;
+    width: 80%;
+    max-width: 800px;
+    height: 150px;
+    background: rgba(10, 10, 25, 0.85);
+    border: 2px solid #5c6bc0;
+    border-radius: 10px;
+    padding: 20px 30px;
+    box-shadow: 0 0 20px rgba(92, 107, 192, 0.4);
+    cursor: pointer;
+    transition: all 0.3s ease;
+}
+
+.dialogue-box:hover {
+    border-color: #8c9eff;
+    box-shadow: 0 0 30px rgba(140, 158, 255, 0.6);
+}
+
+.speaker-name {
+    font-size: 1.8rem;
+    color: #ffeb3b; /* Tên người nói màu vàng nổi bật */
+    margin-bottom: 10px;
+    text-shadow: 1px 1px 5px rgba(255, 235, 59, 0.5);
+}
+
+.dialogue-text {
+    font-size: 1.6rem;
+    line-height: 1.5;
+    color: #ffffff;
+}
+
+/* Mũi tên nhấp nháy báo hiệu click */
+.click-indicator {
+    position: absolute;
+    bottom: 15px;
+    right: 20px;
+    font-size: 1.2rem;
+    color: #aaaaaa;
+    animation: bounce 1s infinite;
+}
+
+@keyframes bounce {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(5px); }
+}
+
+/* Cập nhật lại ID cho nút bấm vào Lobby */
+#enter-lobby-btn {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    z-index: 20;
+    background-color: #ff80ab; /* Màu hồng nổi bật */
+    color: white;
+    border: none;
+    padding: 20px 50px;
+    font-size: 2rem;
+    font-family: 'VT323', monospace;
+    cursor: pointer;
+    border-radius: 8px;
+    box-shadow: 0 6px #c51162;
+    transition: all 0.3s;
+}
+
+#enter-lobby-btn:hover {
+    transform: translate(-50%, -50%) scale(1.05);
+}
+
+#enter-lobby-btn:active {
+    box-shadow: 0 2px #c51162;
+    transform: translate(-50%, -46%);
+}
+
+.hidden {
+    display: none !important;
+}

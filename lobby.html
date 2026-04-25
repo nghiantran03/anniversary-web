@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>The Memory Lobby</title>
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/lobby.css">
+    <link href="https://fonts.googleapis.com/css2?family=VT323&display=swap" rel="stylesheet">
+</head>
+<body>
+    <div id="game-container">
+        <canvas id="gameCanvas" width="1200" height="800"></canvas>
+
+        <div id="dialogue-ui" class="hidden">
+            <div class="npc-portrait">
+                <div class="placeholder-avatar">NPC</div>
+            </div>
+            <div class="dialogue-content">
+                <h3 id="speaker-name">Thần Giữ Cửa</h3>
+                <p id="dialogue-text"></p>
+                <span class="blink-text">Nhấn [SPACE] để tiếp tục</span>
+            </div>
+        </div>
+        
+        <div id="controls-hint">
+            Di chuyển: [W][A][S][D] hoặc Phím mũi tên | Tương tác: [SPACE]
+        </div>
+    </div>
+
+    <script src="js/lobby.js"></script>
+</body>
+</html>

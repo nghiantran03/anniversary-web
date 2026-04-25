@@ -1,0 +1,47 @@
+[
+  {
+    "title": "Bài Hát 1: Tiên Hay Lùi",
+    "artist": "Singer Soobin Hoàng Sơn, Bùi Công Nam",
+    "media": "../../assets/audio/karaoke/tienhaylui.mp4",
+    "lyricPrompt": "Đoạn nhạc sẽ dừng ở câu chủ chốt, hãy điền câu tiếp theo.",
+    "answer": "Vậy thì nụ hôn ấy đáng giá bao nhiêu",
+    "pauseAtSec": 46,
+    "resumeDurationSec": 99
+  },
+  {
+    "title": "Bài Hát 2: Ngất ngây con gà tây",
+    "artist": "Nhóm Anh trai say hi",
+    "media": "../../assets/audio/karaoke/congatay.mp4",
+    "lyricPrompt": "hãy điền câu tiếp theo",
+    "answer": "ngất ngây như nào nhở",
+    "pauseAtSec": 78,
+    "resumeDurationSec": 102
+  },
+  {
+    "title": "Bài Hát 3: Tràn bộ nhớ",
+    "artist": "Singer Dương Domic",
+    "media": "../../assets/audio/karaoke/tranbonho.mp4",
+    "lyricPrompt": "hãy điền câu tiếp theo",
+    "answer": "Câu hát tiếp theo của bài 3",
+    "pauseAtSec": 45,
+    "resumeDurationSec": 163
+  },
+  {
+    "title": "Bài Hát 4: Có em chờ",
+    "artist": "Singer Min, Mr.A",
+    "media": "../../assets/audio/karaoke/coemcho.mp4",
+    "lyricPrompt": "Đến đoạn dừng rồi, bạn nhớ câu tiếp theo không?",
+    "answer": "xuân hạ thu đông đều có em chờ",
+    "pauseAtSec": 60,
+    "resumeDurationSec": 175
+  },
+  {
+    "title": "Bài Hát 5: Dừng làm trái tim anh đau",
+    "artist": "Singer Sơn Tung M-TP",
+    "media": "../../assets/audio/karaoke/dunglamtimdau.mp4",
+    "lyricPrompt": "hãy điền câu tiếp theo",
+    "answer": "Câu hát tiếp theo của bài 5",
+    "pauseAtSec": 95,
+    "resumeDurationSec": 197
+  }
+]

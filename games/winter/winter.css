@@ -1,0 +1,256 @@
+body {
+    margin: 0;
+    overflow: hidden;
+    font-family: 'VT323', monospace;
+    background: radial-gradient(circle at 50% 12%, #f8bbd0 0%, #90caf9 42%, #263238 100%);
+}
+
+#winter-container {
+    width: 100vw;
+    height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+#winter-game-area {
+    width: 1200px;
+    height: 750px;
+    max-width: 95vw;
+    max-height: 95vh;
+    border: 8px solid #ffe0b2;
+    border-radius: 14px;
+    overflow: hidden;
+    position: relative;
+    background: #1b1f2a;
+    box-shadow: 0 20px 46px rgba(0, 0, 0, 0.45);
+}
+
+#winterCanvas {
+    width: 100%;
+    height: 100%;
+    display: block;
+    image-rendering: pixelated;
+}
+
+#winter-hud {
+    position: absolute;
+    left: 14px;
+    top: 12px;
+    z-index: 20;
+    min-width: 430px;
+    border: 3px solid #ffe0b2;
+    border-radius: 10px;
+    background: rgba(16, 16, 20, 0.58);
+    color: #fff8e1;
+    padding: 10px 14px;
+}
+
+#phase-title {
+    font-size: 2rem;
+}
+
+#phase-mission {
+    margin-top: 4px;
+    font-size: 1.35rem;
+    color: #ffecb3;
+}
+
+#winter-controls {
+    position: absolute;
+    right: 14px;
+    top: 12px;
+    z-index: 20;
+    max-width: 520px;
+    text-align: right;
+    border: 3px solid #ffcc80;
+    border-radius: 10px;
+    background: rgba(16, 16, 20, 0.52);
+    color: #fff8e1;
+    padding: 10px 12px;
+    font-size: 1.28rem;
+}
+
+#winter-audio {
+    position: absolute;
+    left: 14px;
+    top: 96px;
+    z-index: 22;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    border: 3px solid #ffcc80;
+    border-radius: 10px;
+    background: rgba(16, 16, 20, 0.52);
+    color: #fff8e1;
+    padding: 8px 10px;
+    font-size: 1.25rem;
+}
+
+#winter-audio label {
+    white-space: nowrap;
+}
+
+#bgm-volume-slider {
+    width: 130px;
+    accent-color: #ffcc80;
+}
+
+.audio-btn {
+    font-size: 1.2rem;
+    padding: 6px 12px;
+    box-shadow: 0 4px 0 #bf360c;
+}
+
+.winter-panel {
+    position: absolute;
+    left: 50%;
+    top: 55%;
+    transform: translate(-50%, -50%);
+    width: 840px;
+    max-width: calc(100% - 38px);
+    max-height: calc(100% - 130px);
+    overflow: auto;
+    z-index: 30;
+    border: 4px solid #ffe0b2;
+    border-radius: 12px;
+    background: rgba(20, 14, 24, 0.9);
+    color: #fffde7;
+    padding: 18px 20px;
+}
+
+.winter-panel h3 {
+    margin: 0 0 10px;
+    font-size: 2.1rem;
+    color: #ffd180;
+}
+
+.winter-panel p {
+    margin: 0 0 10px;
+    font-size: 1.5rem;
+    line-height: 1.22;
+}
+
+.code-row {
+    display: grid;
+    grid-template-columns: 1fr auto;
+    gap: 10px;
+    margin: 10px 0 12px;
+}
+
+.code-row input {
+    border: 3px solid #ffcc80;
+    border-radius: 8px;
+    padding: 8px 10px;
+    background: rgba(255, 255, 255, 0.92);
+    color: #4e342e;
+    font-family: 'VT323', monospace;
+    font-size: 1.4rem;
+}
+
+#movie-iframe,
+#outro-iframe {
+    width: 100%;
+    aspect-ratio: 16 / 9;
+    border: 3px solid #ffcc80;
+    border-radius: 8px;
+    background: #000;
+}
+
+.hint-text {
+    min-height: 28px;
+    color: #ffe082;
+    font-size: 1.25rem;
+    margin-top: 8px;
+}
+
+#voucher-img {
+    width: 100%;
+    max-width: 520px;
+    display: block;
+    border: 3px solid #ffcc80;
+    border-radius: 8px;
+    margin: 8px 0 14px;
+    background: #fff8e1;
+}
+
+.clue-number {
+    color: #80deea;
+    font-size: 1.9rem;
+}
+
+.winter-btn {
+    border: 3px solid #ffe0b2;
+    border-radius: 10px;
+    font-family: 'VT323', monospace;
+    font-size: 1.55rem;
+    color: #fff;
+    background: #ef6c00;
+    padding: 8px 16px;
+    box-shadow: 0 5px 0 #bf360c;
+    cursor: pointer;
+    transition: transform 0.15s ease, box-shadow 0.15s ease;
+}
+
+.winter-btn:active {
+    transform: translateY(2px);
+    box-shadow: 0 2px 0 #bf360c;
+}
+
+#winter-fade {
+    position: absolute;
+    inset: 0;
+    z-index: 40;
+    pointer-events: none;
+    opacity: 0;
+    background: #fff8e1;
+    transition: opacity 0.3s ease;
+}
+
+#winter-fade.active {
+    opacity: 0.82;
+}
+
+#dialogue-ui {
+    position: absolute;
+    left: 50%;
+    bottom: 18px;
+    transform: translateX(-50%);
+    width: 86%;
+    z-index: 50;
+    border: 4px solid #ffe0b2;
+    border-radius: 10px;
+    background: rgba(18, 12, 8, 0.94);
+    color: #fff8e1;
+    padding: 18px 22px;
+    cursor: pointer;
+}
+
+#speaker-name {
+    margin: 0 0 8px;
+    color: #ffcc80;
+    font-size: 2rem;
+}
+
+#dialogue-text {
+    margin: 0;
+    font-size: 1.5rem;
+    line-height: 1.28;
+}
+
+.blink-text {
+    position: absolute;
+    right: 16px;
+    bottom: 10px;
+    color: #ffe082;
+    animation: blink 1s infinite;
+}
+
+.hidden {
+    display: none !important;
+}
+
+@keyframes blink {
+    0%, 100% { opacity: 1; }
+    50% { opacity: 0; }
+}

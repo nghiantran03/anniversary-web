@@ -1,0 +1,35 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="700" viewBox="0 0 1200 700">
+  <defs>
+    <linearGradient id="bg" x1="0" x2="1" y1="0" y2="1">
+      <stop offset="0%" stop-color="#fff8e1"/>
+      <stop offset="100%" stop-color="#ffe0b2"/>
+    </linearGradient>
+    <linearGradient id="money" x1="0" x2="1" y1="0" y2="0">
+      <stop offset="0%" stop-color="#43a047"/>
+      <stop offset="100%" stop-color="#1b5e20"/>
+    </linearGradient>
+  </defs>
+
+  <rect x="0" y="0" width="1200" height="700" fill="url(#bg)"/>
+  <rect x="30" y="30" width="1140" height="640" rx="26" fill="none" stroke="#ffb74d" stroke-width="14"/>
+
+  <rect x="80" y="120" width="1040" height="470" rx="24" fill="#fff3e0" stroke="#ffcc80" stroke-width="8"/>
+  <text x="600" y="205" text-anchor="middle" font-size="64" font-family="VT323, monospace" fill="#5d4037">
+    VOUCHER KỶ NIỆM
+  </text>
+
+  <text x="600" y="268" text-anchor="middle" font-size="42" font-family="VT323, monospace" fill="#6d4c41">
+    Quà yêu thương từ Nghĩa gửi Thank Phngg
+  </text>
+
+  <rect x="220" y="320" width="760" height="180" rx="18" fill="url(#money)"/>
+  <circle cx="320" cy="410" r="52" fill="#a5d6a7"/>
+  <circle cx="880" cy="410" r="52" fill="#a5d6a7"/>
+  <text x="600" y="430" text-anchor="middle" font-size="78" font-family="VT323, monospace" fill="#e8f5e9">
+    2 YEARS LOVE BONUS
+  </text>
+
+  <text x="600" y="560" text-anchor="middle" font-size="38" font-family="VT323, monospace" fill="#6d4c41">
+    Dành riêng cho em - người luôn đồng hành cùng anh
+  </text>
+</svg>

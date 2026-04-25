@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mùa Thu - Trải Nghiệm Ký Ức</title>
+    <link rel="stylesheet" href="../../css/style.css">
+    <link rel="stylesheet" href="autumn.css">
+    <link href="https://fonts.googleapis.com/css2?family=VT323&display=swap" rel="stylesheet">
+</head>
+<body>
+    <div id="autumn-container">
+        <div id="autumn-game-area">
+            <canvas id="autumnCanvas" width="1200" height="750"></canvas>
+
+            <div id="autumn-hud">
+                <div id="phase-title">TRẠM MÙA THU</div>
+                <div id="phase-mission">Khởi động hành trình trải nghiệm.</div>
+            </div>
+
+            <div id="autumn-controls"></div>
+
+            <div id="karaoke-panel" class="hidden">
+                <h3>Karaoke Music Box</h3>
+                <div id="karaoke-song-meta">Bài 1/5</div>
+                <p id="karaoke-prompt">Nghe đoạn nhạc và điền câu hát tiếp theo.</p>
+                <div id="karaoke-media-wrap" class="hidden">
+                    <video id="karaoke-media-video" preload="metadata" playsinline></video>
+                </div>
+                <div id="karaoke-answer-area" class="hidden">
+                    <input id="karaoke-answer-input" type="text" placeholder="Nhập câu hát tiếp theo...">
+                    <button id="karaoke-submit-btn" class="autumn-btn">Chấm Đáp Án (Enter)</button>
+                    <div id="karaoke-result"></div>
+                </div>
+                <button id="karaoke-skip-btn" class="autumn-btn karaoke-skip-btn">Skip Bài Này</button>
+            </div>
+
+            <div id="camp-gallery-panel" class="hidden">
+                <h3>Album Chuyến Đi Cắm Trại</h3>
+                <div class="camp-gallery-content">
+                    <p>Cuộn xuống để xem đủ album nếu ảnh lớn. Gợi ý nằm trong một tấm ảnh.</p>
+                    <div class="gallery-grid">
+                        <figure class="gallery-card">
+                            <img src="../../assets/images/autumn_trip_1.jpg" alt="Ảnh cắm trại 1" data-fallback="Ảnh #1">
+                            <figcaption>Khoảnh khắc dựng trại.</figcaption>
+                        </figure>
+                        <figure class="gallery-card">
+                            <img src="../../assets/images/autumn_trip_2.jpg" alt="Ảnh cắm trại 2" data-fallback="Ảnh #2">
+                            <figcaption>Buổi tối bên lửa trại.</figcaption>
+                        </figure>
+                        <figure class="gallery-card clue">
+                            <img src="../../assets/images/autumn_trip_3.jpg" alt="Ảnh cắm trại 3" data-fallback="Ảnh #3">
+                            <figcaption>Gợi ý nằm ở đây: con số thứ hai là <strong>0</strong>.</figcaption>
+                        </figure>
+                        <figure class="gallery-card">
+                            <img src="../../assets/images/autumn_trip_4.jpg" alt="Ảnh cắm trại 4" data-fallback="Ảnh #4">
+                            <figcaption>Những nụ cười rất chill.</figcaption>
+                        </figure>
+                    </div>
+                </div>
+                <button id="finish-autumn-btn" class="autumn-btn">Hoàn Tất Trạm Mùa Thu</button>
+            </div>
+
+            <div id="autumn-epilogue" class="hidden">
+                <h2>Mùa Thu Đã Khép Lại</h2>
+                <p>Các chuyến đi luôn đáng nhớ vì mình trải nghiệm mọi thứ cùng nhau. Mảnh gợi ý thứ hai: <strong>0</strong>.</p>
+                <button id="return-lobby-btn" class="autumn-btn">Quay Về Lobby</button>
+            </div>
+
+            <div id="autumn-fade"></div>
+
+            <div id="dialogue-ui" class="hidden">
+                <h3 id="speaker-name">Tên</h3>
+                <p id="dialogue-text">Nội dung thoại...</p>
+                <span class="blink-text">Click để tiếp tục ▼</span>
+            </div>
+        </div>
+    </div>
+
+    <script src="autumn.js"></script>
+</body>
+</html>

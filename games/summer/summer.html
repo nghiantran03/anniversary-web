@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mùa Hạ - Trạm Ký Ức</title>
+    <link rel="stylesheet" href="../../css/style.css">
+    <link rel="stylesheet" href="summer.css">
+    <link href="https://fonts.googleapis.com/css2?family=VT323&display=swap" rel="stylesheet">
+</head>
+<body>
+    <div id="summer-container">
+        <div id="summer-game-area">
+            <canvas id="summerCanvas" width="1200" height="750"></canvas>
+
+            <div id="summer-hud">
+                <div id="phase-title">TRẠM MÙA HẠ</div>
+                <div id="phase-mission">Chuẩn bị bắt đầu thử thách.</div>
+            </div>
+            <div id="summer-controls"></div>
+
+            <div id="summer-epilogue" class="hidden">
+                <h2>Một Mùa Hạ Đáng Nhớ</h2>
+                <p>
+                    Kỷ niệm luôn đẹp nhất khi mình cùng làm với nhau. Hôm nay là cầu lông, là khẩu AK Lego,
+                    là những vòng xe đạp, và sẽ còn nhiều hành trình nữa trong tương lai.
+                </p>
+                <div class="clue-block">
+                    <span>Gợi Ý Mật Mã:</span>
+                    <strong>(ngày -> tháng -> ...)</strong>
+                </div>
+                <button id="return-lobby-btn" class="summer-btn">Quay về Lobby</button>
+            </div>
+
+            <div id="summer-fade"></div>
+
+            <div id="dialogue-ui" class="hidden">
+                <h3 id="speaker-name">Tên</h3>
+                <p id="dialogue-text">Nội dung thoại...</p>
+                <span class="blink-text">Click để tiếp tục ▼</span>
+            </div>
+        </div>
+    </div>
+
+    <script src="summer.js"></script>
+</body>
+</html>

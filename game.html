@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Prologue - The Universe of Memories</title>
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/game.css">
+    <link href="https://fonts.googleapis.com/css2?family=VT323&display=swap" rel="stylesheet">
+</head>
+<body>
+    <div id="prologue-container">
+        <div class="space-bg"></div>
+        <div class="dust-particles"></div>
+
+        <div class="dialogue-box" id="dialogue-box" onclick="nextLine()">
+            <div class="speaker-name" id="speaker-name">Hệ thống</div>
+            <div class="dialogue-text" id="dialogue-text"></div>
+            <div class="click-indicator" id="click-indicator">▼ Click để tiếp tục</div>
+        </div>
+
+        <button id="enter-lobby-btn" class="hidden" onclick="enterLobby()">TIẾN VÀO SẢNH CHỜ 🌌</button>
+    </div>
+
+    <script src="js/game.js"></script>
+</body>
+</html>
